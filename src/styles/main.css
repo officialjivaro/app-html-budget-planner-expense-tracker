@@ -100,7 +100,7 @@ p {
 }
 
 small {
-  color: var(--slate-500);
+  color: var(--text-muted);
 }
 
 ::selection {
@@ -206,7 +206,7 @@ small {
 .dialog__heading > div > p:last-child {
   max-width: 720px;
   margin-bottom: 0;
-  color: var(--slate-500);
+  color: var(--text-muted);
 }
 
 .panel__heading h3,
@@ -677,7 +677,7 @@ small {
   width: auto;
   min-height: 36px;
   padding: 0.25rem 0.45rem;
-  color: var(--slate-500);
+  color: var(--text-muted);
   border: 0;
   border-radius: 7px;
   background: transparent;
@@ -820,7 +820,7 @@ small {
 
 .metric-card p {
   margin-bottom: 0.45rem;
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -838,7 +838,7 @@ small {
 
 .metric-card > span {
   margin-top: auto;
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.82rem;
 }
 
@@ -1055,7 +1055,7 @@ small {
   justify-items: start;
   gap: 0.45rem;
   padding: 1rem 0 0;
-  color: var(--slate-500);
+  color: var(--text-muted);
 }
 
 .empty-state strong {
@@ -1146,7 +1146,7 @@ small {
 .budget-table__header {
   min-height: 52px;
   padding: 0.75rem 1.1rem;
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -1241,7 +1241,7 @@ small {
 .transaction-table__header {
   min-height: 52px;
   padding: 0.7rem 1.1rem;
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -1387,7 +1387,7 @@ small {
 }
 
 .planning-list__main span {
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.86rem;
 }
 
@@ -1450,7 +1450,7 @@ small {
 
 .recurring-preview p {
   margin: 0.2rem 0 0;
-  color: var(--slate-500);
+  color: var(--text-muted);
 }
 
 .goal-grid {
@@ -1486,7 +1486,7 @@ small {
 }
 
 .goal-card__heading span {
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.82rem;
 }
 
@@ -1539,7 +1539,7 @@ small {
 .report-table__header {
   min-height: 48px;
   padding: 0.7rem 0.8rem;
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -1663,7 +1663,7 @@ small {
 }
 
 .locked-label {
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -1697,7 +1697,7 @@ small {
 
 .file-drop span {
   max-width: 640px;
-  color: var(--slate-500);
+  color: var(--text-muted);
 }
 
 .file-drop--small {
@@ -1734,7 +1734,7 @@ small {
 .import-preview__header {
   min-height: 46px;
   padding: 0.6rem 0.8rem;
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -1790,7 +1790,7 @@ small {
 }
 
 .data-action span {
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.86rem;
 }
 
@@ -1849,7 +1849,7 @@ small {
 
 .last-import span,
 .clear-data-row span {
-  color: var(--slate-500);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -2010,7 +2010,7 @@ small {
   .report-row > [data-label]::before,
   .import-preview__row > [data-label]::before {
     content: attr(data-label);
-    color: var(--slate-500);
+  color: var(--text-muted);
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.05em;
@@ -2133,7 +2133,14 @@ small {
 @media (max-width: 680px) {
   .app-header__inner {
     min-height: 68px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
     padding: 0.65rem 1rem;
+  }
+
+  .app-header__identity {
+    width: 100%;
   }
 
   .app-header__mark {
@@ -2143,8 +2150,11 @@ small {
   }
 
   .app-header__name {
-    max-width: 48vw;
+    max-width: none;
+    overflow: visible;
     font-size: 0.98rem;
+    text-overflow: clip;
+    white-space: normal;
   }
 
   .app-header__attribution {
@@ -2152,10 +2162,12 @@ small {
   }
 
   .app-header__links {
+    width: 100%;
     gap: 0.35rem;
   }
 
   .app-header__links a {
+    flex: 1;
     min-height: 40px;
     padding: 0.5rem 0.7rem;
     font-size: 0.78rem;
@@ -2169,10 +2181,6 @@ small {
 @media (max-width: 560px) {
   h1 {
     font-size: clamp(2.65rem, 14vw, 4.1rem);
-  }
-
-  .app-header__name {
-    max-width: 44vw;
   }
 
   .month-toolbar__month-row {
@@ -2251,10 +2259,6 @@ small {
 @media (max-width: 420px) {
   .app-header__mark {
     display: none;
-  }
-
-  .app-header__name {
-    max-width: 44vw;
   }
 
   .app-shell {
