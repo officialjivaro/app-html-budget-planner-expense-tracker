@@ -1,0 +1,26 @@
+{
+  "name": "budget-planner-expense-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-nortune-runtime.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "verify:dist": "node scripts/verify-nortune-dist.mjs",
+    "manifest:refresh": "node scripts/create-nortune-manifest.mjs",
+    "qc": "npm run test && npm run build && npm run verify:dist"
+  },
+  "dependencies": {
+    "chart.js": "4.5.1",
+    "vue": "3.5.40"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.8",
+    "vite": "8.1.5"
+  }
+}
