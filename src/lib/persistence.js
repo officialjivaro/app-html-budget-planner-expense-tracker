@@ -195,6 +195,7 @@ export function sanitizeState(candidate, date = new Date()) {
 }
 
 export function saveState(state, storage = window.localStorage) {
+  if (globalThis.window?.__NORTUNE_STORAGE_STATUS__?.localStorage === false) throw new Error('Persistent storage unavailable')
   storage.setItem(STORAGE_KEY, JSON.stringify({
     app: APP_ID,
     version: SCHEMA_VERSION,

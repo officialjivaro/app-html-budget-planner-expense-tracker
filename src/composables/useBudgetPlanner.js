@@ -46,7 +46,7 @@ export function useBudgetPlanner() {
   const loaded = loadState()
   const state = reactive(loaded.state)
   const notice = ref(loaded.warning)
-  const saveStatus = ref('saved')
+  const saveStatus = ref(window.__NORTUNE_STORAGE_STATUS__?.localStorage === false ? 'error' : 'saved')
   let saveTimer = null
 
   function scheduleSave() {

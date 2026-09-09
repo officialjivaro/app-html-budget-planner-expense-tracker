@@ -46,7 +46,7 @@ for (const file of actual.keys()) if (!expected.has(file)) errors.push('Unexpect
 
 const html = await fs.readFile(path.join(DIST, 'index.html'), 'utf8');
 const canonical = 'https://nortune.net/' + config.kind + '/' + config.slug + '/';
-for (const required of ['data-runtime-brand="nortune"', 'noindex, follow', canonical, './assets/nortune-storage-guard-c4f8a1.js']) {
+for (const required of ['data-runtime-brand="nortune"', 'noindex, follow', canonical, './assets/nortune-storage-guard-66653807.js', './assets/nortune-recovery-4de44529.css']) {
   if (!html.includes(required)) errors.push('Runtime index is missing: ' + required);
 }
 if (/(?:src|href)=["']\/assets\//i.test(html)) errors.push('Runtime index contains a root-relative application asset.');

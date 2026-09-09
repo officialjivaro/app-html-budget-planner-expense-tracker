@@ -16,4 +16,16 @@
     catch { try { Object.defineProperty(window, name, { configurable: true, enumerable: true, value: createMemoryStorage() }); } catch {} return false; }
   };
   window.__NORTUNE_STORAGE_STATUS__ = Object.freeze({ localStorage: install('localStorage'), sessionStorage: install('sessionStorage') });
+  if (!window.__NORTUNE_STORAGE_STATUS__.localStorage) {
+    console.warn('[Nortune] Persistent storage is unavailable; this tool is using temporary memory.');
+    const showWarning = () => {
+      const warning = document.createElement('aside');
+      warning.className = 'nortune-recovery';
+      warning.setAttribute('role', 'status');
+      warning.textContent = 'Temporary session: this browser cannot save data on this device. Keep this tab open and export or copy anything you need before reloading or leaving.';
+      document.body.prepend(warning);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showWarning, { once: true });
+    else showWarning();
+  }
 })();
